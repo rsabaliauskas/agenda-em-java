@@ -93,19 +93,6 @@ public class AdicionarAgenda {
 
      	//System.out.println("O mes que voce escolheu foi: " + diasDigitado);   //USAR O TEXTO CAPTURADO
 
-//COMPROMISSO      	
-    	System.out.println("\n************************* AGENDAMENTO ************************");
-    	System.out.println("");
-       	System.out.println("	Qual eh o COMPROMISSO?");
-    	System.out.println("");       	
-       	System.out.println("");
-       	System.out.println("");
-       	System.out.println("	Não use VÍRGULA <,>");
-       	System.out.println("");
-       	
-       	String compromissoDigitado1 = teclado.nextLine();                             //CAPTURAR O TEXTO DIGITADO
-        String compromissoDigitado = compromissoDigitado1.replace(",", "");           //Substitui a vírgula por nada (remove)
-     	//System.out.println("O mes que voce escolheu foi: " + compromissoDigitado);  //USAR O TEXTO CAPTURADO
        	
 //SEMANA      	
     	System.out.println("\n************************* AGENDAMENTO ************************");
@@ -128,7 +115,20 @@ public class AdicionarAgenda {
      		semanasDigitado = "x";    	    
      	}    	
        	
-     	//System.out.println("O mes que voce escolheu foi: " + semanasDigitado);   //USAR O TEXTO CAPTURADO
+
+//COMPROMISSO      	
+    	System.out.println("\n************************* AGENDAMENTO ************************");
+    	System.out.println("");
+       	System.out.println("	Qual eh o COMPROMISSO?");
+    	System.out.println("");       	
+       	System.out.println("");
+       	System.out.println("");
+       	System.out.println("	Não use VÍRGULA <,>");
+       	System.out.println("");
+       	
+       	String compromissoDigitado1 = teclado.nextLine();                             //CAPTURAR O TEXTO DIGITADO
+        String compromissoDigitado = compromissoDigitado1.replace(",", "");           //Substitui a vírgula por nada (remove)
+     	//System.out.println("O mes que voce escolheu foi: " + compromissoDigitado);  //USAR O TEXTO CAPTURADO     	//System.out.println("O mes que voce escolheu foi: " + semanasDigitado);   //USAR O TEXTO CAPTURADO
 
 //LOOP COMBINAÇÂO       	
          String[] listaDeAnos = anosDigitado.split(",");   

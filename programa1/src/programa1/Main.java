@@ -1,9 +1,10 @@
+package programa1;
 
-//import java.sql.Connection;         // Ponte padronizada para gerenciar a conexão com o banco
-//import java.sql.DriverManager;      // Classe que abre a conexão usando o driver do SQLite
-//import java.sql.PreparedStatement;  // Canal seguro para enviar comandos SQL com variáveis (evita ataques)
-//import java.sql.ResultSet;          // Tabela virtual que armazena os resultados de uma busca (SELECT)
-//import java.sql.Statement;          // Canal simples para enviar comandos SQL fixos (como criar tabela)
+import java.sql.Connection;         // Ponte padronizada para gerenciar a conexão com o banco
+import java.sql.DriverManager;      // Classe que abre a conexão usando o driver do SQLite
+import java.sql.PreparedStatement;  // Canal seguro para enviar comandos SQL com variáveis (evita ataques)
+import java.sql.ResultSet;          // Tabela virtual que armazena os resultados de uma busca (SELECT)
+import java.sql.Statement;          // Canal simples para enviar comandos SQL fixos (como criar tabela)
 
 public class Main {
     public static void main(String[] args) {
@@ -25,8 +26,8 @@ public class Main {
                                   + "ano TEXT NOT NULL, "
                                   + "mes TEXT NOT NULL, "                                  
                                   + "dia TEXT NOT NULL, "                                  
-                                  + "compromisso TEXT NOT NULL, "
-                                  + "semana TEXT"
+                                  + "semana TEXT NOT NULL, "
+                                  + "compromisso TEXT"
                                   + ");";
             
             // Cria um Statement (canal simples de envio) dentro de um try para fechá-lo logo após o uso
@@ -44,10 +45,13 @@ public class Main {
             try (PreparedStatement pstmt = conexao.prepareStatement(sqlInserir)) {
                 
                 // Substitui os "?" pelos valores correspondentes (limpando o texto automaticamente)
-                pstmt.setString(1, "2026-06-22");               // 1º "?" representa a Data (Formato: ANO-MES-DIA)
-                pstmt.setString(2, "Reunião de Alinhamento");   // 2º "?" representa o Compromisso
-                pstmt.setString(3, "Segunda-feira");            // 3º "?" representa a Semana
-                pstmt.setString(4, "14:30");                    // 4º "?" representa a Hora
+                pstmt.setString(1, "2026");               // 1º "?" representa a Data (Formato: ANO-MES-DIA)
+                pstmt.setString(2, "06");               // 1º "?" representa a Data (Formato: ANO-MES-DIA)               
+                pstmt.setString(3, "22");               // 1º "?" representa a Data (Formato: ANO-MES-DIA)
+                pstmt.setString(4, "x");            // 3º "?" representa a Semana                
+                pstmt.setString(5, "Reunião de Alinhamento");   // 2º "?" representa o Compromisso
+
+//                pstmt.setString(4, "14:30");                    // 4º "?" representa a Hora
                 
                 // O executeUpdate() roda o comando e altera o banco (usado para INSERT, UPDATE e DELETE)
                 pstmt.executeUpdate();
